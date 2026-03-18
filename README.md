@@ -209,6 +209,67 @@ Options to consider:
 
 ---
 
+## Competitive Analysis
+
+### The Landscape
+
+There is **no dedicated iOS app** that provides granular volume control for HomePods/AirPlay speakers with haptic feedback and presets. This is a clear market gap.
+
+### Direct Competitors
+
+| App | Platform | Price | What It Does | Key Weakness |
+|-----|----------|-------|--------------|--------------|
+| **Volume Control** (Splinterware) | iOS | Free / $1.99 IAP | 0.1–5% volume increments, 1000 steps, lock screen widget | **Local device only** — no HomePod/AirPlay |
+| **volumeCTRL** (auDSPr) | iOS | $4.99 | 0.5% / 0.5 dB increments, virtual keypad, presets | **No HomePod support** (confirmed in reviews) |
+| **SoundSource 6** (Rogue Amoeba) | macOS | $39 | Per-app volume, AirPlay routing incl. HomePod, EQ, menu bar | **macOS only**, expensive, not preset-focused |
+| **Airfoil** (Rogue Amoeba) | macOS | $29 | Stream any audio to HomePod/Chromecast/Sonos, multi-speaker sync | **macOS only**, routing-focused not volume-focused |
+| **Volume Control** (alberti42) | macOS | Free (OSS) | Keyboard volume keys for AirPlay, custom step size | **macOS only**, only 3 music apps, no presets |
+| **FineTune** | macOS | Free (OSS) | Per-app volume, multi-device, EQ, VU meters | **macOS only**, no HomePod-specific features |
+
+### Adjacent Competitors (HomeKit / Smart Home)
+
+| App | Platform | Price | Relevance |
+|-----|----------|-------|-----------|
+| **Controller for HomeKit** | iOS | $29.99/yr or $99.99 lifetime | Can show/adjust speaker volumes, but it's a tiny feature in a massive HomeKit app — overkill for volume control |
+| **Menu Bar Controller for Sonos** | macOS | $12.99 | Perfect UX model for what we're building, but **Sonos only** — no HomePod |
+| **Apple Home** (built-in) | iOS/macOS | Free | Can create scenes with volume levels, but slider is imprecise, no percentage readout, clunky preset creation |
+
+### What Users Are Complaining About (Forums/Reddit)
+
+1. **~16–20 volume steps** on HomePod — each tap is ~5%, making low-volume listening terrible
+2. **HomePod defaults to 65%** when starting playback — no way to set a custom default
+3. **Volume doesn't persist** — reverts to "automatic" after Siri interactions
+4. **No volume limit** — parents can't cap max volume
+5. **Multi-user lockout** — since iOS 16.4, one family member playing blocks others from adjusting
+6. **Siri responds too loud** — whisper a command, get a full-volume response
+7. **No quick presets** — users want "night mode" without manually dragging sliders
+8. **Logarithmic curve** — everyone wants finer steps at low volumes, current linear steps are useless
+9. **AirPlay latency** — Siri volume commands take 850–1400ms, feels sluggish
+10. **Stereo pair bugs** — one speaker stops responding to volume changes
+
+### Market Gap Summary
+
+| Feature | Gap Size | Nearest Competitor |
+|---------|----------|-------------------|
+| Granular HomePod volume (1% steps) on iOS | **HUGE** | Nothing exists |
+| Haptic feedback on volume changes | **HUGE** | Nothing exists |
+| Non-linear / logarithmic volume curve | **HUGE** | Nothing exists |
+| Volume presets (Night/Day/Party) | **LARGE** | Home app scenes (clunky) |
+| iOS + macOS combo app | **LARGE** | SoundSource (macOS only, $39) |
+| Volume limit per speaker | **LARGE** | Nothing exists |
+| Quick-access presets (widget/shortcut) | **LARGE** | Volume Control iOS (local only) |
+| Default volume on playback start | **MEDIUM** | Nothing exists |
+
+### Strategic Takeaways
+
+- **Position as "the volume control Apple should have built"** — purpose-built for HomePod/AirPlay, not a general audio tool
+- **Haptic feedback is completely unique** — zero competitors offer this
+- **Price sweet spot: $4.99–$5.99 one-time** — Volume Control charges $1.99 (local only), SoundSource charges $39 (macOS only). A cross-platform HomePod-specific tool at $5 is a no-brainer
+- **iOS-first is the right call** — every macOS competitor exists, but iOS is completely unserved for HomePod volume control
+- **Menu Bar Controller for Sonos** is the best UX reference for the macOS menu bar component
+
+---
+
 ## Open Questions
 
 - [ ] What's the actual volume resolution HomePod supports via HomeKit? Need hardware testing
